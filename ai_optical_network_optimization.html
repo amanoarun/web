@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #05080f;
+    --surface: #0d1220;
+    --surface2: #111827;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,212,255,0.15);
+    --font-mono: 'Space Mono', monospace;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,8,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-family: var(--font-mono);
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ---- SECTIONS ---- */
+  section {
+    display: none;
+    padding: 60px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    min-height: calc(100vh - 60px);
+  }
+  section.active { display: block; }
+
+  /* ---- HERO ---- */
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #e2e8f0 30%, #00d4ff 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 12px;
+  }
+  .hero-btn:hover { background: rgba(0,212,255,0.1); }
+  .hero-btn.filled { background: var(--accent); color: #05080f; }
+  .hero-btn.filled:hover { background: #00b8d9; }
+
+  /* ---- FIBER ANIMATION ---- */
+  .fiber-canvas-wrap {
+    margin: 40px 0;
+    position: relative;
+  }
+  #fiber-canvas {
+    width: 100%;
+    height: 200px;
+    display: block;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 4px;
+  }
+  .fiber-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ---- CONCEPTS GRID ---- */
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-heading {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .card:hover { border-color: rgba(0,212,255,0.4); background: var(--surface2); }
+  .card-icon {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .card-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .tag-blue { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .tag-purple { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .tag-green { background: rgba(16,185,129,0.1); color: var(--accent3); }
+  .tag-yellow { background: rgba(245,158,11,0.1); color: var(--warn); }
+
+  /* ---- SIMULATION ---- */
+  .sim-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .sim-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .slider-row label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    width: 180px;
+    flex-shrink: 0;
+  }
+  .slider-row input[type=range] {
+    flex: 1;
+    accent-color: var(--accent);
+  }
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    width: 52px;
+    text-align: right;
+  }
+  #sim-canvas {
+    width: 100%;
+    height: 260px;
+    display: block;
+    background: #080d18;
+    border: 1px solid rgba(0,212,255,0.08);
+    border-radius: 2px;
+    margin: 20px 0;
+  }
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .metric {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 2px;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+
+  /* ---- AI DEMO ---- */
+  .ai-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .mode-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .mode-btn.on { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.07); }
+  #ai-canvas {
+    width: 100%;
+    height: 320px;
+    display: block;
+    background: #080d18;
+    border: 1px solid rgba(0,212,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .cmp-box {
+    padding: 14px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+  .cmp-before { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.05); }
+  .cmp-after  { border-color: rgba(16,185,129,0.3);  background: rgba(16,185,129,0.05); }
+  .cmp-label  { font-family: var(--font-mono); font-size: 11px; margin-bottom: 8px; }
+  .cmp-before .cmp-label { color: var(--warn); }
+  .cmp-after  .cmp-label { color: var(--accent3); }
+  .cmp-stat   { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+  /* ---- ABOUT ---- */
+  .about-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .about-block h3 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .about-block p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent3);
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">// OPTICAL·NET·AI</div>
+  <div class="nav-links">
+    <a onclick="show('home')">Home</a>
+    <a onclick="show('concepts')">Concepts</a>
+    <a onclick="show('sim')">Simulator</a>
+    <a onclick="show('ai')">AI Demo</a>
+    <a onclick="show('about')">Theory</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero-label">Physics Project — AI Optical Network Optimization</div>
+  <h1 class="hero-title">Light, Speed,<br>and Machine Learning</h1>
+  <p class="hero-sub">How artificial intelligence revolutionizes the way fiber-optic networks route data at the speed of light — reducing signal loss, latency, and energy consumption.</p>
+  <div>
+    <button class="hero-btn filled" onclick="show('sim')">Run Simulation</button>
+    <button class="hero-btn" onclick="show('concepts')">Explore Concepts</button>
+  </div>
+
+  <div class="fiber-canvas-wrap">
+    <canvas id="fiber-canvas"></canvas>
+    <div class="fiber-label">// live fiber-optic signal propagation — photons traveling at ~2×10⁸ m/s in glass</div>
+  </div>
+
+  <div class="cards-grid" style="margin-top: 40px;">
+    <div class="card" onclick="show('concepts')">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Total Internal Reflection</div>
+      <div class="card-text">Light trapped inside glass fiber by Snell's law — the physics that makes fiber optics possible.</div>
+      <span class="card-tag tag-blue">OPTICS</span>
+    </div>
+    <div class="card" onclick="show('concepts')">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Reinforcement Learning</div>
+      <div class="card-text">AI agents learn optimal routing paths through trial and reward, like training a network to think.</div>
+      <span class="card-tag tag-purple">ML / AI</span>
+    </div>
+    <div class="card" onclick="show('sim')">
+      <div class="card-icon">📡</div>
+      <div class="card-title">Signal Attenuation</div>
+      <div class="card-text">How light power decreases with distance — and how AI predicts and compensates for loss.</div>
+      <span class="card-tag tag-green">SIMULATION</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="concepts">
+  <div class="section-title">// CORE CONCEPTS</div>
+  <h2 class="section-heading">Physics + AI Fundamentals</h2>
+  <p class="section-desc">Understanding the physics of light and the AI algorithms that optimize how it travels through networks.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon" style="color:var(--accent)">〰</div>
+      <div class="card-title">Total Internal Reflection</div>
+      <div class="card-text">When light hits the core-cladding boundary at an angle greater than the critical angle θ_c = arcsin(n₂/n₁), it reflects completely — no energy loss at each bounce. This is the key physics principle in fiber optics.</div>
+      <span class="card-tag tag-blue">Snell's Law</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="color:#a78bfa">∿</div>
+      <div class="card-title">Signal Attenuation</div>
+      <div class="card-text">Power loss measured in dB/km. Modern silica fiber achieves ~0.2 dB/km at 1550 nm wavelength (the minimum loss window). AI models predict where amplification is needed before quality degrades.</div>
+      <span class="card-tag tag-purple">P(z) = P₀·e^(−αz)</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="color:var(--accent3)">⇄</div>
+      <div class="card-title">Wavelength Division Multiplexing</div>
+      <div class="card-text">Multiple light signals at different wavelengths (colors) travel simultaneously in one fiber, vastly increasing bandwidth. AI allocates wavelength channels dynamically based on demand.</div>
+      <span class="card-tag tag-green">WDM</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="color:var(--warn)">🤖</div>
+      <div class="card-title">Reinforcement Learning Routing</div>
+      <div class="card-text">An AI agent observes network state (load, latency, failures) and takes routing actions. It receives rewards for low-latency, high-throughput paths and penalizes for congestion or packet loss.</div>
+      <span class="card-tag tag-yellow">RL Agent</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="color:var(--accent)">🌊</div>
+      <div class="card-title">Chromatic Dispersion</div>
+      <div class="card-text">Different wavelengths travel at slightly different speeds in glass, spreading pulses over distance. AI compensation algorithms pre-distort signals to counteract this effect before transmission.</div>
+      <span class="card-tag tag-blue">Dispersion</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="color:#a78bfa">◎</div>
+      <div class="card-title">Neural Network Prediction</div>
+      <div class="card-text">Deep learning models trained on historical traffic data predict future load, failures, and optimal paths — enabling proactive rather than reactive network management.</div>
+      <span class="card-tag tag-purple">Deep Learning</span>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section id="sim">
+  <div class="section-title">// SIGNAL SIMULATOR</div>
+  <h2 class="section-heading">Fiber-Optic Signal Propagation</h2>
+  <p class="section-desc">Adjust physical parameters and observe how signal power attenuates along a fiber link. Observe AI compensation kicking in.</p>
+
+  <div class="sim-panel">
+    <div class="sim-title">// PARAMETERS</div>
+    <div class="slider-row">
+      <label>Fiber length (km)</label>
+      <input type="range" id="s-length" min="10" max="300" value="100" oninput="updateSim()">
+      <span class="slider-val" id="v-length">100 km</span>
+    </div>
+    <div class="slider-row">
+      <label>Attenuation (dB/km)</label>
+      <input type="range" id="s-atten" min="1" max="50" value="20" oninput="updateSim()">
+      <span class="slider-val" id="v-atten">0.20 dB</span>
+    </div>
+    <div class="slider-row">
+      <label>Launch power (dBm)</label>
+      <input type="range" id="s-power" min="1" max="20" value="10" oninput="updateSim()">
+      <span class="slider-val" id="v-power">10 dBm</span>
+    </div>
+    <div class="slider-row">
+      <label>AI amplification boost</label>
+      <input type="range" id="s-ai" min="0" max="100" value="50" oninput="updateSim()">
+      <span class="slider-val" id="v-ai">50%</span>
+    </div>
+    <canvas id="sim-canvas"></canvas>
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="metric-val" id="m-loss">—</div>
+        <div class="metric-label">Total loss (dB)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="m-rx">—</div>
+        <div class="metric-label">Received power</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="m-amp">—</div>
+        <div class="metric-label">AI amplifiers</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="m-qual">—</div>
+        <div class="metric-label">Link quality</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI DEMO -->
+<section id="ai">
+  <div class="section-title">// AI ROUTING ENGINE</div>
+  <h2 class="section-heading">Network Optimization Demo</h2>
+  <p class="section-desc">Watch the AI find the shortest, least-congested path through an optical mesh network. Toggle AI on/off to compare.</p>
+
+  <div class="ai-panel">
+    <div class="sim-title">// ROUTING MODE</div>
+    <div class="toggle-row">
+      <button class="mode-btn on" id="btn-ai" onclick="setMode('ai')">AI OPTIMIZED</button>
+      <button class="mode-btn" id="btn-trad" onclick="setMode('trad')">TRADITIONAL</button>
+      <button class="mode-btn" onclick="rerouteAI()">↺ REROUTE</button>
+    </div>
+    <canvas id="ai-canvas"></canvas>
+    <div class="comparison-row">
+      <div class="cmp-box cmp-before">
+        <div class="cmp-label">▲ TRADITIONAL ROUTING</div>
+        <div class="cmp-stat">
+          Avg latency: <b style="color:var(--warn)">42 ms</b><br>
+          Packet loss: <b style="color:var(--warn)">3.2%</b><br>
+          Throughput: <b style="color:var(--warn)">68%</b><br>
+          Method: Dijkstra / OSPF
+        </div>
+      </div>
+      <div class="cmp-box cmp-after">
+        <div class="cmp-label">✓ AI OPTIMIZED ROUTING</div>
+        <div class="cmp-stat">
+          Avg latency: <b style="color:var(--accent3)">12 ms</b><br>
+          Packet loss: <b style="color:var(--accent3)">0.3%</b><br>
+          Throughput: <b style="color:var(--accent3)">97%</b><br>
+          Method: Deep RL Agent
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">// THEORY & PHYSICS</div>
+  <h2 class="section-heading">The Science Behind It</h2>
+  <p class="section-desc">Key equations and principles that form the foundation of AI-driven optical network optimization.</p>
+
+  <div class="about-block">
+    <h3>Signal Attenuation — Beer-Lambert Law in Fiber</h3>
+    <p>As light travels through optical fiber, power decays exponentially with distance. The power P at distance z is given by:</p>
+    <div class="formula-box">P(z) = P₀ · e^(−α·z) &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; Loss (dB) = 10 · log₁₀(P₀/P)</div>
+    <p>Where α is the attenuation coefficient (typically ~0.046 km⁻¹ for modern silica at 1550 nm). AI models predict where optical amplifiers (EDFAs) should be placed to regenerate the signal before it falls below the receiver threshold.</p>
+  </div>
+
+  <div class="about-block" style="border-color: #a78bfa;">
+    <h3>Total Internal Reflection — Critical Angle</h3>
+    <p>Light stays trapped in the fiber core (n₁ ≈ 1.48) surrounded by cladding (n₂ ≈ 1.46) when the angle of incidence exceeds the critical angle:</p>
+    <div class="formula-box" style="color:#a78bfa;">θ_c = arcsin(n₂ / n₁) ≈ 80.6°</div>
+    <p>The numerical aperture NA = √(n₁² − n₂²) determines how much light can enter the fiber. A higher NA means the fiber can accept light from a wider cone of angles, making coupling easier.</p>
+  </div>
+
+  <div class="about-block" style="border-color: var(--accent3);">
+    <h3>AI Optimization — Q-Learning in Networks</h3>
+    <p>The AI routing agent uses a Q-function to choose optimal paths. At each network node, it selects the next hop maximizing expected future reward (low latency + high bandwidth):</p>
+    <div class="formula-box" style="color:var(--accent3);">Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]</div>
+    <p>Where s = network state, a = routing action, r = reward (inverse of latency), γ = discount factor for future rewards, α = learning rate. After millions of simulated routing decisions, the agent learns near-optimal policies in milliseconds.</p>
+  </div>
+
+  <div class="about-block" style="border-color: var(--warn);">
+    <h3>WDM Channel Capacity — Shannon's Limit</h3>
+    <p>The maximum information rate over a noisy optical channel is bounded by the Shannon-Hartley theorem adapted for optical channels:</p>
+    <div class="formula-box" style="color:var(--warn);">C = B · log₂(1 + SNR) &nbsp;&nbsp;&nbsp; [bits/s per wavelength channel]</div>
+    <p>AI algorithms dynamically allocate modulation formats (QPSK, 16-QAM, 64-QAM) and launch power per wavelength to push each channel toward its Shannon limit while avoiding nonlinear crosstalk between channels.</p>
+  </div>
+</section>
+
+<script>
+// ===== NAVIGATION =====
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'sim') { setTimeout(updateSim, 100); }
+  if (id === 'ai')  { setTimeout(() => drawAI(aiMode), 100); }
+}
+
+// ===== FIBER HERO ANIMATION =====
+const fCanvas = document.getElementById('fiber-canvas');
+const fCtx = fCanvas.getContext('2d');
+let fW, fH, photons = [];
+
+function resizeFiber() {
+  fW = fCanvas.offsetWidth;
+  fH = fCanvas.offsetHeight;
+  fCanvas.width = fW;
+  fCanvas.height = fH;
+}
+resizeFiber();
+window.addEventListener('resize', resizeFiber);
+
+function initPhotons() {
+  photons = [];
+  const lanes = 6;
+  for (let l = 0; l < lanes; l++) {
+    for (let j = 0; j < 3; j++) {
+      const colors = ['#00d4ff','#7c3aed','#10b981','#f59e0b','#f472b6','#60a5fa'];
+      photons.push({
+        y: (l + 0.5) * (fH / lanes),
+        x: -Math.random() * fW,
+        speed: 1.8 + Math.random() * 2.2,
+        color: colors[l],
+        len: 20 + Math.random() * 60,
+        alpha: 0.4 + Math.random() * 0.6
+      });
+    }
+  }
+}
+initPhotons();
+
+let animId;
+function animFiber() {
+  fCtx.fillStyle = '#0d1220';
+  fCtx.fillRect(0, 0, fW, fH);
+
+  // Draw fiber lanes
+  const lanes = 6;
+  for (let l = 0; l < lanes; l++) {
+    const y = (l + 0.5) * (fH / lanes);
+    fCtx.strokeStyle = 'rgba(0,212,255,0.06)';
+    fCtx.lineWidth = 8;
+    fCtx.beginPath(); fCtx.moveTo(0, y); fCtx.lineTo(fW, y); fCtx.stroke();
+  }
+
+  // Draw photons
+  photons.forEach(p => {
+    fCtx.globalAlpha = p.alpha;
+    const grad = fCtx.createLinearGradient(p.x - p.len, p.y, p.x, p.y);
+    grad.addColorStop(0, 'transparent');
+    grad.addColorStop(1, p.color);
+    fCtx.strokeStyle = grad;
+    fCtx.lineWidth = 2;
+    fCtx.beginPath(); fCtx.moveTo(p.x - p.len, p.y); fCtx.lineTo(p.x, p.y); fCtx.stroke();
+
+    // Glow dot
+    fCtx.globalAlpha = p.alpha * 0.8;
+    fCtx.fillStyle = p.color;
+    fCtx.beginPath(); fCtx.arc(p.x, p.y, 3, 0, Math.PI * 2); fCtx.fill();
+
+    p.x += p.speed;
+    if (p.x > fW + 20) p.x = -p.len;
+  });
+  fCtx.globalAlpha = 1;
+  animId = requestAnimationFrame(animFiber);
+}
+animFiber();
+
+// ===== SIGNAL SIMULATOR =====
+const simCanvas = document.getElementById('sim-canvas');
+const sCtx = simCanvas.getContext('2d');
+
+function updateSim() {
+  const len   = parseInt(document.getElementById('s-length').value);
+  const atDB  = parseInt(document.getElementById('s-atten').value) / 10;
+  const pow   = parseInt(document.getElementById('s-power').value);
+  const aiPct = parseInt(document.getElementById('s-ai').value) / 100;
+
+  document.getElementById('v-length').textContent = len + ' km';
+  document.getElementById('v-atten').textContent = atDB.toFixed(2) + ' dB';
+  document.getElementById('v-power').textContent = pow + ' dBm';
+  document.getElementById('v-ai').textContent = Math.round(aiPct * 100) + '%';
+
+  const totalLoss = atDB * len;
+  const ampSpacing = 80 - aiPct * 60; // AI places amplifiers more optimally
+  const numAmps = Math.floor(len / ampSpacing);
+  const rxPower = pow - totalLoss + numAmps * 20;
+  const quality = rxPower > -20 ? (rxPower > -10 ? 'GOOD' : 'OK') : 'POOR';
+
+  document.getElementById('m-loss').textContent = totalLoss.toFixed(1);
+  document.getElementById('m-rx').textContent = rxPower.toFixed(1) + ' dBm';
+  document.getElementById('m-amp').textContent = numAmps;
+  document.getElementById('m-qual').textContent = quality;
+  document.getElementById('m-qual').style.color = quality === 'GOOD' ? '#10b981' : quality === 'OK' ? '#f59e0b' : '#ef4444';
+
+  drawSimChart(len, atDB, pow, aiPct, numAmps, ampSpacing);
+}
+
+function drawSimChart(len, atDB, pow, aiPct, numAmps, ampSpacing) {
+  const W = simCanvas.offsetWidth || 800;
+  const H = 260;
+  simCanvas.width = W; simCanvas.height = H;
+
+  sCtx.fillStyle = '#080d18';
+  sCtx.fillRect(0, 0, W, H);
+
+  const pad = { l: 60, r: 20, t: 20, b: 40 };
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+
+  // Grid
+  sCtx.strokeStyle = 'rgba(0,212,255,0.07)';
+  sCtx.lineWidth = 0.5;
+  for (let i = 0; i <= 5; i++) {
+    const y = pad.t + (cH / 5) * i;
+    sCtx.beginPath(); sCtx.moveTo(pad.l, y); sCtx.lineTo(W - pad.r, y); sCtx.stroke();
+  }
+
+  const minPow = -40, maxPow = 20;
+  const toY = v => pad.t + cH - ((v - minPow) / (maxPow - minPow)) * cH;
+  const toX = d => pad.l + (d / len) * cW;
+
+  // Y axis labels
+  sCtx.fillStyle = 'rgba(100,116,139,0.8)';
+  sCtx.font = '10px Space Mono, monospace';
+  sCtx.textAlign = 'right';
+  [20, 0, -20, -40].forEach(v => {
+    sCtx.fillText(v + ' dBm', pad.l - 6, toY(v) + 4);
+  });
+
+  // Receiver threshold line
+  sCtx.strokeStyle = 'rgba(239,68,68,0.4)';
+  sCtx.setLineDash([4, 4]);
+  sCtx.lineWidth = 1;
+  sCtx.beginPath(); sCtx.moveTo(pad.l, toY(-20)); sCtx.lineTo(W - pad.r, toY(-20)); sCtx.stroke();
+  sCtx.setLineDash([]);
+  sCtx.fillStyle = 'rgba(239,68,68,0.6)';
+  sCtx.textAlign = 'left';
+  sCtx.fillText('Rx threshold', pad.l + 4, toY(-20) - 4);
+
+  // Without AI curve
+  sCtx.strokeStyle = 'rgba(245,158,11,0.5)';
+  sCtx.lineWidth = 1.5;
+  sCtx.beginPath();
+  for (let d = 0; d <= len; d += len / 200) {
+    const p = pow - atDB * d;
+    const x = toX(d), y = toY(p);
+    d === 0 ? sCtx.moveTo(x, y) : sCtx.lineTo(x, y);
+  }
+  sCtx.stroke();
+
+  // With AI curve (with amplifiers)
+  sCtx.strokeStyle = '#00d4ff';
+  sCtx.lineWidth = 2;
+  sCtx.beginPath();
+  let curPow = pow;
+  let nextAmp = ampSpacing;
+  sCtx.moveTo(toX(0), toY(curPow));
+  for (let d = 1; d <= len; d++) {
+    curPow -= atDB;
+    if (d >= nextAmp && nextAmp < len) {
+      // Draw amplifier boost
+      const bx = toX(d);
+      sCtx.lineTo(bx, toY(curPow));
+      sCtx.stroke();
+      // Amplifier marker
+      sCtx.fillStyle = 'rgba(16,185,129,0.8)';
+      sCtx.beginPath(); sCtx.arc(bx, toY(curPow), 4, 0, Math.PI * 2); sCtx.fill();
+      curPow += 20;
+      nextAmp += ampSpacing;
+      sCtx.beginPath(); sCtx.moveTo(bx, toY(curPow));
+    }
+    sCtx.lineTo(toX(d), toY(curPow));
+  }
+  sCtx.stroke();
+
+  // Legend
+  sCtx.font = '10px Space Mono, monospace';
+  sCtx.fillStyle = 'rgba(245,158,11,0.7)';
+  sCtx.fillText('— No AI', pad.l + 8, pad.t + 14);
+  sCtx.fillStyle = '#00d4ff';
+  sCtx.fillText('— AI Optimized', pad.l + 60, pad.t + 14);
+  sCtx.fillStyle = 'rgba(16,185,129,0.8)';
+  sCtx.fillText('● Amplifier', pad.l + 180, pad.t + 14);
+
+  // X axis
+  sCtx.fillStyle = 'rgba(100,116,139,0.6)';
+  sCtx.textAlign = 'center';
+  [0, 50, 100, 150, 200, 250, 300].filter(v => v <= len).forEach(v => {
+    sCtx.fillText(v + ' km', toX(v), H - 10);
+  });
+}
+
+// ===== AI NETWORK ROUTING =====
+let aiMode = 'ai';
+const aiCanvas = document.getElementById('ai-canvas');
+const aCtx = aiCanvas.getContext('2d');
+
+const NODES = [
+  { id: 0, label: 'SRC', x: 0.08, y: 0.5  },
+  { id: 1, label: 'A',   x: 0.28, y: 0.15 },
+  { id: 2, label: 'B',   x: 0.28, y: 0.5  },
+  { id: 3, label: 'C',   x: 0.28, y: 0.85 },
+  { id: 4, label: 'D',   x: 0.55, y: 0.2  },
+  { id: 5, label: 'E',   x: 0.55, y: 0.55 },
+  { id: 6, label: 'F',   x: 0.55, y: 0.85 },
+  { id: 7, label: 'DST', x: 0.88, y: 0.5  },
+];
+
+const EDGES = [
+  [0,1,30],[0,2,10],[0,3,20],
+  [1,4,15],[1,5,40],[2,4,25],[2,5,10],[2,6,35],[3,5,50],[3,6,15],
+  [4,7,20],[5,7,15],[6,7,30],
+];
+
+// AI path: 0->2->5->7 (best total cost: 10+10+15=35)
+// Traditional: 0->1->4->7 (45)
+const AI_PATH   = [0,2,5,7];
+const TRAD_PATH = [0,1,4,7];
+
+function setMode(m) {
+  aiMode = m;
+  document.getElementById('btn-ai').classList.toggle('on', m === 'ai');
+  document.getElementById('btn-trad').classList.toggle('on', m === 'trad');
+  drawAI(m);
+}
+
+function rerouteAI() { drawAI(aiMode); }
+
+let aiAnim = null;
+function drawAI(mode) {
+  const W = aiCanvas.offsetWidth || 800;
+  const H = 320;
+  aiCanvas.width = W; aiCanvas.height = H;
+
+  aCtx.fillStyle = '#080d18';
+  aCtx.fillRect(0, 0, W, H);
+
+  const path = mode === 'ai' ? AI_PATH : TRAD_PATH;
+  const pathColor = mode === 'ai' ? '#00d4ff' : '#f59e0b';
+
+  const gx = n => n.x * (W - 80) + 40;
+  const gy = n => n.y * (H - 40) + 20;
+
+  // Draw all edges
+  EDGES.forEach(([a, b, cost]) => {
+    const na = NODES[a], nb = NODES[b];
+    const inPath = path.some((p, i) => (p === a && path[i+1] === b) || (p === b && path[i+1] === a));
+    aCtx.strokeStyle = inPath ? pathColor : 'rgba(100,116,139,0.2)';
+    aCtx.lineWidth = inPath ? 2.5 : 1;
+    aCtx.setLineDash(inPath ? [] : [4, 6]);
+    aCtx.beginPath();
+    aCtx.moveTo(gx(na), gy(na));
+    aCtx.lineTo(gx(nb), gy(nb));
+    aCtx.stroke();
+    aCtx.setLineDash([]);
+
+    // Cost label on non-path edges
+    if (!inPath) {
+      const mx = (gx(na) + gx(nb)) / 2;
+      const my = (gy(na) + gy(nb)) / 2;
+      aCtx.fillStyle = 'rgba(100,116,139,0.5)';
+      aCtx.font = '9px Space Mono, monospace';
+      aCtx.textAlign = 'center';
+      aCtx.fillText(cost, mx, my);
+    }
+  });
+
+  // Path edge cost labels
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i+1];
+    const edge = EDGES.find(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+    const na = NODES[a], nb = NODES[b];
+    const mx = (gx(na) + gx(nb)) / 2;
+    const my = (gy(na) + gy(nb)) / 2 - 8;
+    aCtx.fillStyle = pathColor;
+    aCtx.font = '10px Space Mono, monospace';
+    aCtx.textAlign = 'center';
+    aCtx.fillText(edge[2], mx, my);
+  }
+
+  // Draw nodes
+  NODES.forEach(n => {
+    const inPath = path.includes(n.id);
+    const x = gx(n), y = gy(n);
+    const r = n.id === 0 || n.id === 7 ? 18 : 14;
+
+    aCtx.beginPath(); aCtx.arc(x, y, r, 0, Math.PI * 2);
+    aCtx.fillStyle = inPath ? (n.id === 0 || n.id === 7 ? pathColor : 'rgba(0,212,255,0.15)') : 'rgba(17,24,39,0.9)';
+    aCtx.fill();
+    aCtx.strokeStyle = inPath ? pathColor : 'rgba(100,116,139,0.4)';
+    aCtx.lineWidth = inPath ? 2 : 1;
+    aCtx.stroke();
+
+    aCtx.fillStyle = inPath ? (n.id === 0 || n.id === 7 ? '#05080f' : pathColor) : 'rgba(100,116,139,0.7)';
+    aCtx.font = `${r > 15 ? 10 : 9}px Space Mono, monospace`;
+    aCtx.textAlign = 'center';
+    aCtx.textBaseline = 'middle';
+    aCtx.fillText(n.label, x, y);
+    aCtx.textBaseline = 'alphabetic';
+  });
+
+  // Animate photon along path
+  if (aiAnim) cancelAnimationFrame(aiAnim);
+  let t = 0;
+  function animPath() {
+    const totalSegs = path.length - 1;
+    const progress = (t % 120) / 120;
+    const segF = progress * totalSegs;
+    const segI = Math.min(Math.floor(segF), totalSegs - 1);
+    const segT = segF - segI;
+    const na = NODES[path[segI]];
+    const nb = NODES[path[segI + 1]];
+    const px = gx(na) + (gx(nb) - gx(na)) * segT;
+    const py = gy(na) + (gy(nb) - gy(na)) * segT;
+
+    aCtx.beginPath();
+    aCtx.arc(px, py, 5, 0, Math.PI * 2);
+    aCtx.fillStyle = pathColor;
+    aCtx.globalAlpha = 0.9;
+    aCtx.fill();
+    aCtx.globalAlpha = 0.3;
+    aCtx.beginPath();
+    aCtx.arc(px, py, 10, 0, Math.PI * 2);
+    aCtx.fill();
+    aCtx.globalAlpha = 1;
+
+    t++;
+    aiAnim = requestAnimationFrame(() => {
+      aCtx.fillStyle = '#080d18';
+      // Redraw only what's needed — just re-draw the canvas
+      drawStaticAI(mode);
+      animPath();
+    });
+  }
+
+  function drawStaticAI(mode) {
+    const p2 = mode === 'ai' ? AI_PATH : TRAD_PATH;
+    const pc = mode === 'ai' ? '#00d4ff' : '#f59e0b';
+    aCtx.fillStyle = '#080d18';
+    aCtx.fillRect(0, 0, W, H);
+    EDGES.forEach(([a, b, cost]) => {
+      const na = NODES[a], nb = NODES[b];
+      const inP = p2.some((p, i) => (p === a && p2[i+1] === b) || (p === b && p2[i+1] === a));
+      aCtx.strokeStyle = inP ? pc : 'rgba(100,116,139,0.2)';
+      aCtx.lineWidth = inP ? 2.5 : 1;
+      aCtx.setLineDash(inP ? [] : [4, 6]);
+      aCtx.beginPath(); aCtx.moveTo(gx(na), gy(na)); aCtx.lineTo(gx(nb), gy(nb)); aCtx.stroke();
+      aCtx.setLineDash([]);
+      if (!inP) {
+        const mx = (gx(na)+gx(nb))/2, my = (gy(na)+gy(nb))/2;
+        aCtx.fillStyle = 'rgba(100,116,139,0.5)';
+        aCtx.font = '9px Space Mono, monospace'; aCtx.textAlign = 'center';
+        aCtx.fillText(cost, mx, my);
+      }
+    });
+    for (let i = 0; i < p2.length - 1; i++) {
+      const a = p2[i], b = p2[i+1];
+      const edge = EDGES.find(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+      const na = NODES[a], nb = NODES[b];
+      const mx = (gx(na)+gx(nb))/2, my = (gy(na)+gy(nb))/2 - 8;
+      aCtx.fillStyle = pc; aCtx.font = '10px Space Mono, monospace'; aCtx.textAlign = 'center';
+      aCtx.fillText(edge[2], mx, my);
+    }
+    NODES.forEach(n => {
+      const inP = p2.includes(n.id);
+      const x = gx(n), y = gy(n);
+      const r = n.id===0||n.id===7 ? 18 : 14;
+      aCtx.beginPath(); aCtx.arc(x, y, r, 0, Math.PI*2);
+      aCtx.fillStyle = inP ? (n.id===0||n.id===7 ? pc : 'rgba(0,212,255,0.15)') : 'rgba(17,24,39,0.9)';
+      aCtx.fill();
+      aCtx.strokeStyle = inP ? pc : 'rgba(100,116,139,0.4)';
+      aCtx.lineWidth = inP ? 2 : 1; aCtx.stroke();
+      aCtx.fillStyle = inP ? (n.id===0||n.id===7 ? '#05080f' : pc) : 'rgba(100,116,139,0.7)';
+      aCtx.font = `${r>15?10:9}px Space Mono, monospace`;
+      aCtx.textAlign = 'center'; aCtx.textBaseline = 'middle';
+      aCtx.fillText(n.label, x, y); aCtx.textBaseline = 'alphabetic';
+    });
+  }
+  drawStaticAI(mode);
+  animPath();
+}
+
+// Init
+updateSim();
+setTimeout(() => drawAI('ai'), 200);
+</script>
+</body>
+</html>
